@@ -27,4 +27,9 @@ DB_USER=your_local_user_for_local_db
 DB_PASSWORD=your_local_pass_for_local_db
 DB_HOST=127.0.0.1_or_else
 ```
-* Создать файл в корне проекта `.gigignore` и прописать там `.idea/` и `.env`i
+* Создать файл в корне проекта `.gigignore` и прописать там `.idea/` и `.env`
+* Создать файл requirements.txt для сохранения зависимостей командой `pip freeze > requirements.txt
+* Сделать коммит и "запушить" изменения на сервер - `git push -u origin master`.
+* Создать приложение внутри Django командой `python manage.py startapp name_app`.
+* 
+
