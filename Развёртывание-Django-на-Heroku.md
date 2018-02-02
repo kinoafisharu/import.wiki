@@ -18,7 +18,6 @@
 * Создать проект Django командой - `django-admin startproject name_project`
 * Скачать пакет `python decouple` для скрытия чувствительных данных в `settings.py` командой `pipenv install python_decouple` - подробнее тут --> [python decouple](https://simpleisbetterthancomplex.com/2015/11/26/package-of-the-week-python-decouple.html)
 * Создать в корне проекта файл `.env` и прописать там переменные
-
 ```
 SECRET_KEY = secret_key_site
 DJANGO_DEBUG =True
@@ -28,6 +27,4 @@ DB_USER=your_local_user_for_local_db
 DB_PASSWORD=your_local_pass_for_local_db
 DB_HOST=127.0.0.1_or_else
 ```
-
-* 
-
+* Создать файл в корне проекта `.gigignore` и прописать там `.idea/` и `.env`i
