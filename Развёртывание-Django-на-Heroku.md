@@ -100,7 +100,7 @@ STATICFILES_DIRS = (
 * Создать файл requirements.txt для сохранения зависимостей командой `pip freeze > requirements.txt`.
 * Сделать коммит и "запушить" изменения на сервер - `git push -u origin master`.
 * Настроить автоматическое развертывание в **Heroku** при добалении коммита на GitHub. `Dashbord -> Deploy -> Deployment method - Add GitHub -> Automatic deploys - brancg GitHub`.
-* После первого деплоя, автоматически подключится база данных и предоставится доступ.(см. `Settings`)
+* После первого деплоя, автоматически подключится база данных и предоставится доступ.(см. `Dashbord -> Settings`)
 * Скачать heroku cli - `wget -qO- https://cli-assets.heroku.com/install-ubuntu.sh | sh`.
 * Зайти в хероку - `heroku login` ввести свои данные.
 * Сделать создать из терминала директорию heroku вне папки проекта - `mkdir heroku` и войти в неё `cd heroku`.
