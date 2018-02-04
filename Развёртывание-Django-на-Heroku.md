@@ -32,7 +32,6 @@ DB_HOST=127.0.0.1_or_else
 * Создать приложение внутри Django командой `python manage.py startapp name_app`.
 * Установить `whitenoise` командой `pipenv install whitenoise`.
 * Установить `gunicorn` командой `pipenv install gunicorn` и записать в **Procfile**:
-wsgi должен лежать в каталогу project_name, а этот каталог должен лежать в корне проекта для корректного деплоя на хероку
 ```
 web gunicorn project_name.wsgi --log-file -
 ```
