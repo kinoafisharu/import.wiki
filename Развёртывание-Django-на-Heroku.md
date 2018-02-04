@@ -97,7 +97,7 @@ STATICFILES_DIRS = (
 # https://warehouse.python.org/project/whitenoise/                             
 
 ```
-* Создать файл requirements.txt для сохранения зависимостей командой `pip freeze > requirements.txt
+* Создать файл requirements.txt для сохранения зависимостей командой `pip freeze > requirements.txt`.
 * Сделать коммит и "запушить" изменения на сервер - `git push -u origin master`.
 * Настроить автоматическое развертывание в **Heroku** при добалении коммита на GitHub. `Dashbord -> Deploy -> Deployment method - Add GitHub -> Automatic deploys - brancg GitHub`.
 * После первого деплоя, автоматически подключится база данных и предоставится доступ.(см. `Settings`)
