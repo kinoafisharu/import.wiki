@@ -106,6 +106,7 @@ STATICFILES_DIRS = (
 * Взять путь из `Dashboard -> Settings -> Info -> Heroku Git URL` и командой `git clone https://git.heroku.com/app_name.git` cклонировать пустой репозиторий в папку heroku.
 * Зайти в папку с репозиторием `app_name` прописать `heroku run bash`.
 * Зайти в папку проекта и сделать `python manage.py migrate`.
+* Создать суперюзера для входа в админ-панель - `django-admin createsuperuser` система запросит имя, email, пароль. необходимо их запомнить для будущего первого входа через интерфейс.
 * Дождаться развёртывания приложения.
 
 Минимальный путь развёртывания нового приложения через [Heroku](https://www.heroku.com/) закончен. Поздравляю!
