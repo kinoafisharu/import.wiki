@@ -173,11 +173,90 @@ def friendly_name(user):
 
 ```
 def inactive_users():
-    возврат пользователя.объекты.filter (active = False)
+    return User.objects.filter(active=False)
 
 
-def users_called_publisher():
-    для пользователей в пользователей.объекты.все():
-        если remote_api.get_cached_name (user.id) = = " publysher":
-            урожайность пользователей
+def users_called_publysher():
+    for user in User.objects.all():
+        if remote_api.get_cached_name(user.id) == "publysher":
+            yield user
+```
+
+#### Прокси-модели
+Прокси-модели очень полезны в контексте бизнес-логики и отчетности. Вы в основном определяете расширенное подмножество из вашей модели.
+
+**models.py**
+
+```
+class InactiveUserManager(models.Manager):
+    def get_query_set(self):
+        query_set = super(InactiveUserManager, self).get_query_set()
+        return query_set.filter(active=False)
+
+class InactiveUser(User):
+    """
+    >>> for user in InactiveUser.objects.all():
+    …        assert user.active is False 
+    """
+
+    objects = InactiveUserManager()
+    class Meta:
+        proxy = True
+```
+
+#### Модели запросов
+Для запросов, которые по своей природе сложны, но выполняются довольно часто, есть возможность моделей запросов. Модель запроса-это форма денормализации, в которой релевантные данные для одного запроса хранятся в отдельной модели. Трюк состоит в том, чтобы держать денормализованную модель в синхронизации с основной моделью. Модели запросов можно использовать только в том случае, если изменения полностью находятся под вашим контролем.
+
+**models.py**
+
+```
+class InactiveUserDistribution(models.Model):
+    country = CharField(max_length=200)
+    inactive_user_count = IntegerField(default=0)
+```
+
+Первый вариант-обновить эти модели в командах. Это очень полезно, если эти модели изменяются только одной или двумя командами.
+
+**forms.py**
+
+```
+class ActivateUserForm(forms.Form):
+    # see above
+
+    def execute(self):
+        # see above
+        query_model = InactiveUserDistribution.objects.get_or_create(country=user.country)
+        query_model.inactive_user_count -= 1
+        query_model.save()
+```
+
+Лучшим вариантом было бы использовать пользовательские сигналы. Эти сигналы, конечно, порождаются вашими командами. Преимущество сигналов заключается в том, что можно синхронизировать несколько моделей запросов с исходной моделью. Кроме того, обработка сигналов может быть выгружена в фоновые задачи, используя `celery` или аналогичные структуры.
+
+**signals.py**
+```
+user_activated = Signal(providing_args = ['user'])
+user_deactivated = Signal(providing_args = ['user'])
+```
+
+**forms.py**
+```
+class ActivateUserForm(forms.Form):
+    # see above
+
+    def execute(self):
+        # see above
+        user_activated.send_robust(sender=self, user=user)
+```
+
+**models.py**
+```
+class InactiveUserDistribution(models.Model):
+    # see above
+
+@receiver(user_activated)
+def on_user_activated(sender, **kwargs):
+        user = kwargs['user']
+        query_model = InactiveUserDistribution.objects.get_or_create(country=user.country)
+        query_model.inactive_user_count -= 1
+        query_model.save()
 ```
