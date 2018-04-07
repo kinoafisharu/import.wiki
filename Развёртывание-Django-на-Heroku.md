@@ -102,7 +102,7 @@ STATICFILES_DIRS = (
 * После первого деплоя, автоматически подключится база данных и предоставится доступ.(см. `Dashbord -> Settings`)
 * Скачать heroku cli - `wget -qO- https://cli-assets.heroku.com/install-ubuntu.sh | sh`.
 * Зайти в хероку - `heroku login` ввести свои данные.
-* Сделать создать из терминала директорию heroku вне папки проекта - `mkdir heroku` и войти в неё `cd heroku`.
+* Создать из терминала директорию **heroku** вне папки проекта - `mkdir heroku` и войти в неё `cd heroku`.
 * Взять путь из `Dashboard -> Settings -> Info -> Heroku Git URL` и командой `git clone https://git.heroku.com/app_name.git` cклонировать пустой репозиторий в папку heroku.
 * Зайти в папку с репозиторием `app_name` прописать `heroku run bash`.
 * Зайти в папку проекта и сделать `python manage.py migrate`.
