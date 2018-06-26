@@ -9,33 +9,51 @@
 * Скопировать адрес репозитория и прописать в Вашем терминале находясь в папке с проектами:
  `git clone https://github.com/user_name/repo_name.git`
 
-### 2. Развёртывание приложения Django на Heroku.
+### 2. Установка и подготовка базы данных PostgreSQL для локальной машины.
+* Если postgresql не установлен, прежде установить пакеты:
+```
+sudo apt-get update
+sudo apt-get install postgresql postgresql-contrib
+```
+* Войти в интерактивный сеанс psql `sudo -u postgres psql` для операций с базой данных.
+* Создать базу данных - _postgres=#_ `CREATE DATABASE name_project;` - `;` в конце обязательна.
+* Создать юзера и пароль базы данных в целом - _postgres=#_  `CREATE USER project_user WITH PASSWORD 'password_db';` (для пароля обязательны кавычки).
+* Установить следующие модификации базы данных для созданного пользователя:
+  * _postgres=#_ `ALTER ROLE project_user SET client_encoding TO 'utf8';`
+  * _postgres=#_ `ALTER ROLE project_user SET default_transaction_isolation TO 'read committed';`
+  * _postgres=#_ `ALTER ROLE project_user SET default_transaction_isolation TO 'read committed';`
+* Предоставить пользователю административные права для созданной базы данных `name_project`
+  * _postgres=#_ `GRANT ALL PRIVILEGES ON DATABASE name_project TO project_user;`
+* Выйти из psql консоли _postgres=#_ `\q`.
+* Примечание: запомнить название базы данных и пароль (без кавычек).
+
+### 3. Развёртывание приложения Django на Heroku.
 
 * Оставаясь в консоли, перейти в папку со склонированным репозиторием `cd repo_name`.
-* Установить себе приложение `pipenv` командой - `pip install pipenv`.
-* Создать виртуальное окружение проекта и установить **Django** - `pipenv install Django`.
+* Установить себе приложение `pipenv` командой - `pip3 install pipenv`.
+* Создать виртуальное окружение проекта и установить **Django** - `pipenv install --three Django`.
 * Перейти в виртуальное окружение - `pipenv shell`.
 * Создать проект Django командой - `django-admin startproject name_project`
 * Скачать пакет `python decouple` для скрытия чувствительных данных в `settings.py` командой `pipenv install python_decouple` - подробнее тут --> [python decouple](https://simpleisbetterthancomplex.com/2015/11/26/package-of-the-week-python-decouple.html)
 * Создать в корне проекта файл `.env` и прописать там переменные
 ```
-SECRET_KEY = secret_key_site
-DJANGO_DEBUG =True
-DB_ENGINE=your_engine_db(psycorpg2)
-DB_NAME=your_local_db_name
-DB_USER=your_local_user_for_local_db
-DB_PASSWORD=your_local_pass_for_local_db
-DB_HOST=127.0.0.1_or_else
+SECRET_KEY=secret_key_site  # смотреть в settings.py
+DJANGO_DEBUG=True
+DB_ENGINE=your_engine_db    # psycorpg2 - для python
+DB_NAME=name_project
+DB_USER=project_user
+DB_PASSWORD=password_db
+DB_HOST=127.0.0.1           # либо адрес хоста в интернете (
 ```
-* Создать файл в корне проекта `.gitignore` и прописать там `.idea/` и `.env`
-* Установить модуль `dj-database-url` командой `pipenv install dj-database-url`
+* Создать файл в корне проекта `.gitignore` и прописать там `.idea/`(папка настроек pycharm) и `.env` (файл с чувствительными данными)
+* Установить модуль `dj-database-url` командой `pipenv install dj-database-url`, который позволяет упрощённо работать с базами данных.
 * Создать приложение внутри Django командой `python manage.py startapp name_app`.
 * Установить `whitenoise` командой `pipenv install whitenoise`.
 * Установить `gunicorn` командой `pipenv install gunicorn` и записать в **Procfile**:
 ```
-web gunicorn project_name.wsgi --log-file -
+web: gunicorn project_name.wsgi --log-file -
 ```
-wsgi должен лежать в каталоге project_name, а этот каталог должен лежать в корне проекта для корректного деплоя на хероку
+wsgi должен лежать в каталоге project_name, а этот каталог должен лежать в корне проекта для корректного деплоя на хероку - пример `./project_name/project_name.wsgi`- **правильно**; `project_name/project_name/project_name.wsgi` - **не правильно**; 
 * Настроить переменные с чувствительными данными **settings.py**:
 ```
 #добавить в шапку
