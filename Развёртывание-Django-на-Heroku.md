@@ -27,7 +27,7 @@ DB_USER=your_local_user_for_local_db
 DB_PASSWORD=your_local_pass_for_local_db
 DB_HOST=127.0.0.1_or_else
 ```
-* Создать файл в корне проекта `.gigignore` и прописать там `.idea/` и `.env`
+* Создать файл в корне проекта `.gitignore` и прописать там `.idea/` и `.env`
 * Установить модуль `dj-database-url` командой `pipenv install dj-database-url`
 * Создать приложение внутри Django командой `python manage.py startapp name_app`.
 * Установить `whitenoise` командой `pipenv install whitenoise`.
