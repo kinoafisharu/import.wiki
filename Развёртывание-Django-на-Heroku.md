@@ -1,62 +1,63 @@
 ## Выполняемые шаги.
 
 
-### 1. Создание репозитория на Github.
+### 1. Создание репозитория на Github и синхронизация его с локальным репозиторием в среде разработки PyCharm.
 
-* На главной странице аккаунта Github перейти в **Repositories** .
-* Кликнуть на зелёную кнопку справа **New**.
-* В открывшемся меню написать название репозитория и нажать на зелёную кнопку внизу **Create Repository**
-* Скопировать адрес репозитория и прописать в Вашем терминале находясь в папке с проектами:
- `git clone https://github.com/user_name/repo_name.git`
+* На главной странице аккаунта Github перейди в **Repositories** .
+* Кликни на зелёную кнопку справа **New**.
+* В открывшемся меню напиши название репозитория, поставь галочку в Initialize this repository with a README, в списке add .gitignore выбери Python и нажми на зелёную кнопку внизу - **Create Repository**
+* Войди в Пайчарм, и по меню File-Settings-Version Control-Git убедись, что у тебя установлен локальный гит-клиент и путь к нему прописан в строке "Путь к гит-клиенту" (можно проверить версию клиента кнопкой "Тест")
+* В меню VSC-Checkout...-GitHub выбери тип авторизации по паролю и пропиши свои логин/пароль аккаунта на ГитХабе. В открывшемся после авторизации списке твоих репозиториев выбери созданный только что репозиторий, укажи папку проекта на локалке и клонируй репозиторий кнопкой Clone.
+* Убедись, что в папке проекта появились файлы .gitignore и README.MD, измени содержимое ридми и сделай коммит и пуш изменения на ГитХаб. Убедись, что в репозитории на ГитХабе файл ридми изменился. Теперь репозитории синхронизированы.
 
 ### 2. Установка и подготовка базы данных PostgreSQL для локальной машины.
-* Если postgresql не установлен, прежде установить пакеты:
+* Если postgresql не установлен, установи пакеты:
 ```
 sudo apt-get update
 sudo apt-get install postgresql postgresql-contrib
 ```
-* Войти в интерактивный сеанс psql `sudo -u postgres psql` для операций с базой данных.
-* Создать базу данных - _postgres=#_ `CREATE DATABASE name_project;` - `;` в конце обязательна.
-* Создать юзера и пароль базы данных в целом - _postgres=#_  `CREATE USER project_user WITH PASSWORD 'password_db';` (для пароля обязательны кавычки).
-* Установить следующие модификации базы данных для созданного пользователя:
-  * _postgres=#_ `ALTER ROLE project_user SET client_encoding TO 'utf8';`
-  * _postgres=#_ `ALTER ROLE project_user SET default_transaction_isolation TO 'read committed';`
-  * _postgres=#_ `ALTER ROLE project_user SET default_transaction_isolation TO 'read committed';`
-* Предоставить пользователю административные права для созданной базы данных `name_project`
-  * _postgres=#_ `GRANT ALL PRIVILEGES ON DATABASE name_project TO project_user;`
-* Выйти из psql консоли _postgres=#_ `\q`.
-* Примечание: запомнить название базы данных и пароль (без кавычек).
+* Войди в интерактивный сеанс psql `sudo -u postgres psql` для операций с базой данных.
+* Создай базу данных - _postgres=#_ `CREATE DATABASE имя_проекта;` - `;` в конце обязательна. (имя проекта будет совпадать с именем базы данных) 
+* Создай юзера-админа и пароль базы данных - _postgres=#_  `CREATE USER логин WITH PASSWORD 'пароль_доступа_к_БД';` (для пароля обязательны кавычки).
+* Установи следующие модификации базы данных для созданного пользователя:
+  * _postgres=#_ `ALTER ROLE логин SET client_encoding TO 'utf8';`
+  * _postgres=#_ `ALTER ROLE логин SET default_transaction_isolation TO 'read committed';`
+ошибка?  * _postgres=#_ `ALTER ROLE ваш_логин SET default_transaction_isolation TO 'read committed';`(??? - зачем второй раз то же самое?)
+* Предоставь пользователю-админу административные права для созданной базы данных `имя_проекта`
+  * _postgres=#_ `GRANT ALL PRIVILEGES ON DATABASE имя_проекта TO логин;`
+* Выйди из psql консоли _postgres=#_ `\q`. (так и вводи два символа: обратный слэш и q)
+* Примечание: нужно запомнить название базы данных и пароль (без кавычек). Лучше всего напиши самому себе письмо в мейле со значениями логина-пароля и темой "БД проекта такого-то" и полученное письмо сохрани в специальной папке типа "памятки", тогда точно не потеряешь их.
 
 ### 3. Развёртывание приложения Django на Heroku.
 
-* Оставаясь в консоли, перейти в папку со склонированным репозиторием `cd repo_name`.
-* Установить себе приложение `pipenv` командой - `pip3 install pipenv`.
-* Создать виртуальное окружение проекта и установить **Django** - `pipenv install --three Django`.
-* Перейти в виртуальное окружение - `pipenv shell`.
-* Создать проект Django командой - `django-admin startproject name_project`
-* Скачать пакет `python decouple` для скрытия чувствительных данных в `settings.py` командой `pipenv install python_decouple` - подробнее тут --> [python decouple](https://simpleisbetterthancomplex.com/2015/11/26/package-of-the-week-python-decouple.html)
-* Создать в корне проекта файл `.env` и прописать там переменные
+* Открой терминал из папки с репозиторием.
+* Установи приложение `pipenv` командой - `pip3 install pipenv`.
+* Создай виртуальное окружение проекта и установи **Django** - `pipenv install --three Django`.
+* Перейди в виртуальное окружение - `pipenv shell`. (начало строки в терминале изменит вид)
+* Создай проект Django командой - `django-admin startproject имя_джанго_проекта` (оно должно быть расширенным от имени папки проекта, чтобы их не путать)
+* Скачай пакет `python decouple` для скрытия чувствительных данных (с паролями и т.п.) в `settings.py` командой `pipenv install python_decouple` - подробнее тут --> [python decouple](https://simpleisbetterthancomplex.com/2015/11/26/package-of-the-week-python-decouple.html)
+* Создай в корне джанго-проекта (рядом с manage.py) файл `.env` и запиши в него нижеследующие переменные, указав реальные значения
 ```
-SECRET_KEY=secret_key_site  # смотреть в settings.py
+SECRET_KEY=секретный_ключ  # взять из settings.py
 DJANGO_DEBUG=True
-DB_ENGINE=your_engine_db    # psycorpg2 - для python
-DB_NAME=name_project
-DB_USER=project_user
-DB_PASSWORD=password_db
-DB_HOST=127.0.0.1           # либо адрес хоста в интернете (
+DB_ENGINE=psycorpg2
+DB_NAME=имяБД
+DB_USER=логин_админа
+DB_PASSWORD=парольБД
+DB_HOST=127.0.0.1
 ```
-* Создать файл в корне проекта `.gitignore` и прописать там `.idea/`(папка настроек pycharm) и `.env` (файл с чувствительными данными)
-* Установить модуль `dj-database-url` командой `pipenv install dj-database-url`, который позволяет упрощённо работать с базами данных.
-* Создать приложение внутри Django командой `python manage.py startapp name_app`.
-* Установить `whitenoise` командой `pipenv install whitenoise`.
-* Установить `gunicorn` командой `pipenv install gunicorn` и записать в **Procfile**:
+* Убедись, что в скрытом (CTRL-H откроет скрытые файлы) в папке проекта файле `.gitignore` записаны строки `.idea/`(папка настроек pycharm) и `.env` (файл с чувствительными данными), если их нет - запиши
+* Установи модуль `dj-database-url` командой `pipenv install dj-database-url`, который позволяет упрощённо работать с базами данных.
+* Создай приложение внутри Django командой `python manage.py startapp имя_приложения`. (Приложение - это часть проекта, например "Auth" (авторизация) или "Main" (главный модуль сайта). Приложения должны быть переносимыми и повторно используемыми, т.е. минимально связанными с текущим проектом.)
+* Установи `whitenoise` командой `pipenv install whitenoise`.
+* Установи `gunicorn` командой `pipenv install gunicorn` и записать во вновь созданный файл **Procfile** строку:
 ```
-web: gunicorn project_name.wsgi --log-file -
+web: gunicorn имя_джанго_проекта.wsgi --log-file -
 ```
-wsgi должен лежать в каталоге project_name, а этот каталог должен лежать в корне проекта для корректного деплоя на хероку - пример `./project_name/project_name.wsgi`- **правильно**; `project_name/project_name/project_name.wsgi` - **не правильно**; 
-* Настроить переменные с чувствительными данными **settings.py**:
+wsgi должен лежать в каталоге имя_джанго_проекта, а этот каталог должен лежать в корне проекта для корректного деплоя на хероку - пример `./имя_джанго_проекта/имя_джанго_проекта.wsgi`- **правильно**; ??? `project_name/project_name/project_name.wsgi` - **не правильно**; ???
+* Настрой переменные с чувствительными данными в файле **settings.py**:
 ```
-#добавить в шапку
+#добавь в шапку две строки
 import dj_database_url
 from decouple import config, UndefinedValueError
 
