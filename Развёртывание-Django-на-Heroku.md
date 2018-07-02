@@ -22,7 +22,6 @@ sudo apt-get install postgresql postgresql-contrib
 * Установи следующие модификации базы данных для созданного пользователя:
   * _postgres=#_ `ALTER ROLE логин SET client_encoding TO 'utf8';`
   * _postgres=#_ `ALTER ROLE логин SET default_transaction_isolation TO 'read committed';`
-ошибка?  * _postgres=#_ `ALTER ROLE ваш_логин SET default_transaction_isolation TO 'read committed';`(??? - зачем второй раз то же самое?)
 * Предоставь пользователю-админу административные права для созданной базы данных `имя_проекта`
   * _postgres=#_ `GRANT ALL PRIVILEGES ON DATABASE имя_проекта TO логин;`
 * Выйди из psql консоли _postgres=#_ `\q`. (так и вводи два символа: обратный слэш и q)
