@@ -24,7 +24,7 @@ https://git.heroku.com/app_name.git` cклонировать пустой реп
 
 ## 3. Миграция базы данных и запуск приложения.
 
-* Настрой settings.py или .env, если используется decouple, прописав имя базы данных, localhost.
+* Настрой `settings.py` или `.env`, если используется decouple, прописав имя базы данных, localhost.
 * Находясь в папке с проектом, где хранится `manage.py` из под виртуального окружения проекта, запусти команду: `python manage.py makemigrations` и `python manage.py migrate`
 * Создай супер юзера для входа в админку: `python manage.py createsuperuser`
 База данных встала и согласовалось с твоим проектом, можно продолжать работать.
