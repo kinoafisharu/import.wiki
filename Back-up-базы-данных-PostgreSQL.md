@@ -13,3 +13,8 @@ https://git.heroku.com/app_name.git` cклонировать пустой реп
   * Пример: `postgres://zszykjlgczqtps:7de6e7e39c83d4f7227a321f7aa2632fef95cc89fb4168fb7698b9579f0712b8@ec2-54-247-187-134.eu-west-1.compute.amazonaws.com:5432/d49pql4r4es94b`
   * Расшифровка: `postgres://<username>:<password>@<host_name>:<port>/<dbname>`
   * Примечание - эти данные можно посмотреть зайдя в dashboard приложения на heroku `Dashboard -> Overview Heroku Postgres -> Settings -> View Credentials`
+* Запусти находясь там же в терминале, подставляя свои значения: `pg_dump --host=<host_name> --port=<port> --username=<username> --password --dbname=<dbname> > output.sql`
+* В результате ты получишь дамп базы данных в папке гита проекта heroku.
+
+# 2. Подготовка пустой базы данных и загрузка на неё дампа.
+# 3. Миграция базы данных и запуск приложения.
