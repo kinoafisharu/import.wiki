@@ -7,7 +7,7 @@
 * Найди пустую папку твоего проекта на локальной машине, если её нет - подготовь.
   * Создай из терминала директорию **heroku** вне папки проекта - `mkdir heroku` и войти в неё `cd heroku`.
   * Возьми путь из `Dashboard -> Settings -> Info -> Heroku Git URL` и командой `git clone 
-https://git.heroku.com/app_name.git` cклонировать пустой репозиторий в папку heroku.
+https://git.heroku.com/app_name.git` cклонируй пустой репозиторий проекта с подписью в папку heroku.
 * Войди в папку, которая появится после клонирования. Обычно имя папки совпадает с именем проекта.
 * Получи DATABASE_URL: в терминале вбей команду `heroku config:get DATABASE_URL`. В терминале отобразится строка с данными бд. 
   * Пример: `postgres://zszykjlgczqtps:7de6e7e39c83d4f7227a321f7aa2632fef95cc89fb4168fb7698b9579f0712b8@ec2-54-247-187-134.eu-west-1.compute.amazonaws.com:5432/d49pql4r4es94b`
